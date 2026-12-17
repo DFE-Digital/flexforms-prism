@@ -6,7 +6,7 @@ Runtime: **.NET 10**, Azure Functions v4 isolated worker.
 
 | Project | Role |
 |---------|------|
-| Functions | Triggers: `ProjectionFunction`, timers, admin HTTP, anonymous `HealthApi` (`GET /api/health`: status, build version, `PrismVersions` projector/contract versions; no data or dependency access) (`Program.cs`, `AddPrismFunctions`) |
+| Functions | Triggers: `ProjectionFunction`, timers, admin HTTP, `StatusApi` (`GET /api/control/status`, same caller check as the other control endpoints; per-tenant projection counts and freshness and recent operations for the FlexForms Ledger), anonymous `HealthApi` (`GET /api/health`: status, build version, `PrismVersions` projector/contract versions; no data or dependency access) (`Program.cs`, `AddPrismFunctions`) |
 | Projector | `ProjectionService` — revision gate, flatten, catalogue, failures |
 | Source | `SourceClient` — `IInternalPrismClient`, `X-Tenant-ID`, Polly, template cache |
 | Flattener | Pure transform (no I/O) |

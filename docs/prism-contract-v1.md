@@ -107,6 +107,10 @@ Base path `v1/internal/prism`. Every call needs an Entra token for the FlexForms
 Applications are soft-deleted only. If FlexForms ever hard-deletes, it will need a deletion ledger first;
 otherwise reconciliation can't find lost deletes.
 
+### Control status (read by FlexForms)
+
+`GET /api/control/status` (Prism's control-plane auth) is the other direction: the FlexForms API's Ledger reads it to show reporting freshness. It returns `projectorVersion`, `contractVersion`, `excludedTenantIds`, per tenant `tenantId`, `applications` (projected, not deleted), `latestSourceChangeAt`, `latestProjectedAt` and `outdatedProjections` (projected by an older projector or contract), and `operations` (running plus the 10 latest finished: `operationId`, `kind`, `tenantId`, `status`, counts, times, `error`). Enums are strings. Fields may be added; renaming or removing one needs a FlexForms API change (`PlatformPrismMonitor`).
+
 ## 3. SQL views (for consumers)
 
 Read **only** the views in schema `prism`. The tables and their columns may change between projector versions.
