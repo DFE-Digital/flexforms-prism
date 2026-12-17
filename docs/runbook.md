@@ -11,6 +11,7 @@
 | `CreateBackfill`, `CreateReconciliation`, `GetBackfill`, `CancelBackfill` | HTTP, `Prism.Admin` | Control plane, see below. |
 | `GetExportPolicy`, `ChangeExportPolicy` | HTTP, `Prism.Admin` | See [export-policy.md](export-policy.md). |
 | `Get`/`ChangeTenantExportDefault`, `Get`/`ChangeTemplateExportDefault` | HTTP, `Prism.Admin` | See [export-policy.md](export-policy.md#export-default). |
+| `Health` | HTTP `GET /api/health`, anonymous | Liveness for monitoring (the FlexForms Ledger's Prism tile calls `Prism:ControlApi:BaseUrl` + `api/health`). Returns `status`, build `version`, `projectorVersion` and `contractVersion`; reads no data and calls no dependency, so it says the app is up and which build runs, not that projection is healthy. |
 
 Backfill and reconciliation never write projections themselves. They only enqueue messages, so all writes go
 through the same ordered, retried and dead-lettered path as live events.
